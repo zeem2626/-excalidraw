@@ -156,6 +156,19 @@ export const CommandPalette = Object.assign(
 
     useEffect(() => {
       const commandPaletteShortcut = (event: KeyboardEvent) => {
+        // console.log("Shortcut");
+        // const isNextTab = event[KEYS.CTRL_OR_CMD] && event.key === KEYS.TAB;
+        // const isPreviousTab =
+        //   event[KEYS.CTRL_OR_CMD] && event.key === KEYS.TAB && event.shiftKey;
+        // if (isNextTab || isPreviousTab) {
+        //   console.log("Changing Tab");
+        //   return;
+        // }
+
+        // console.log("Command palette shortcut");
+
+        // >>>>>>>>>>>>>>>>>>>>>>>>>
+
         if (isCommandPaletteToggleShortcut(event)) {
           event.preventDefault();
           event.stopPropagation();

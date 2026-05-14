@@ -32,6 +32,7 @@ import {
   resolvablePromise,
   isRunningInIframe,
   isDevEnv,
+  KEYS,
 } from "@excalidraw/common";
 import polyfill from "@excalidraw/excalidraw/polyfill";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -632,12 +633,27 @@ const ExcalidrawWrapper = () => {
       }
     };
 
+    const onKeydown = (event: KeyboardEvent) => {
+      console.log("Shortcut");
+      const isNextTab = event[KEYS.CTRL_OR_CMD] && event.key === KEYS.TAB;
+      const isPreviousTab =
+        event[KEYS.CTRL_OR_CMD] && event.key === KEYS.TAB && event.shiftKey;
+      if (isNextTab || isPreviousTab) {
+        console.log("Changing Tab");
+        return;
+      }
+
+      console.log("Command palette shortcut");
+    };
+
+    window.addEventListener(EVENT.KEYDOWN, onKeydown, false);
     window.addEventListener(EVENT.HASHCHANGE, onHashChange, false);
     window.addEventListener(EVENT.UNLOAD, onUnload, false);
     window.addEventListener(EVENT.BLUR, visibilityChange, false);
     document.addEventListener(EVENT.VISIBILITY_CHANGE, visibilityChange, false);
     window.addEventListener(EVENT.FOCUS, visibilityChange, false);
     return () => {
+      window.removeEventListener(EVENT.KEYDOWN, onKeydown, false);
       window.removeEventListener(EVENT.HASHCHANGE, onHashChange, false);
       window.removeEventListener(EVENT.UNLOAD, onUnload, false);
       window.removeEventListener(EVENT.BLUR, visibilityChange, false);
